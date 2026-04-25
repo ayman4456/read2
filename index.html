@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>براعم الفهم القرائي</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--emerald:#0d9e6e;--emerald-dark:#067a54;--emerald-light:#e6f7f2;--teal:#0891b2;--gold:#d97706;--navy:#1a365d;--navy-light:#2d4a7a;--cream:#fdf8f0;--gray-100:#f7fafc;--gray-200:#edf2f7;--gray-600:#718096;--text-dark:#1a202c;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text-dark);min-height:100vh;direction:rtl;}
+/* HEADER */
+.header{background:linear-gradient(135deg,var(--navy) 0%,#0d5c45 50%,var(--teal) 100%);color:white;position:relative;overflow:hidden;}
+.header::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 50%,rgba(255,255,255,0.07) 0%,transparent 60%),radial-gradient(circle at 80% 20%,rgba(255,215,0,0.08) 0%,transparent 50%);}
+.header-content{position:relative;z-index:1;text-align:center;padding:2.5rem 2rem 1.5rem;}
+.header-logo{width:85px;height:85px;background:linear-gradient(135deg,#fff,#e6f7f2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.4rem;margin:0 auto 1.2rem;box-shadow:0 8px 32px rgba(0,0,0,0.25),0 0 0 4px rgba(255,255,255,0.2);animation:floatLogo 3.5s ease-in-out infinite;}
+@keyframes floatLogo{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+.header h1{font-size:2.6rem;font-weight:900;font-family:'Amiri',serif;text-shadow:0 2px 15px rgba(0,0,0,0.3);margin-bottom:.4rem;letter-spacing:1px;}
+.header .subtitle{font-size:1rem;opacity:.85;font-weight:400;}
+.nav-tabs{display:flex;justify-content:center;background:rgba(0,0,0,.2);border-top:1px solid rgba(255,255,255,.15);backdrop-filter:blur(10px);}
+.nav-tab{padding:.95rem 1.4rem;color:rgba(255,255,255,.75);cursor:pointer;font-size:.93rem;font-weight:600;border:none;background:none;font-family:'Tajawal',sans-serif;transition:all .3s;border-bottom:3px solid transparent;}
+.nav-tab:hover{color:white;background:rgba(255,255,255,.1);}
+.nav-tab.active{color:white;border-bottom-color:#f6c90e;background:rgba(255,255,255,.12);}
+/* MAIN */
+.main{max-width:1150px;margin:0 auto;padding:2rem 1rem 3rem;}
+.section{display:none;}
+.section.active{display:block;animation:fadeIn .4s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+/* HOME */
+.hero-card{background:white;border-radius:22px;padding:2.8rem 3rem;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.07);margin-bottom:2rem;border-top:5px solid var(--emerald);position:relative;overflow:hidden;}
+.hero-card::after{content:'📖';position:absolute;bottom:-10px;left:20px;font-size:6rem;opacity:.05;}
+.hero-card h2{font-size:1.9rem;color:var(--navy);margin-bottom:.9rem;font-family:'Amiri',serif;}
+.hero-card p{color:var(--gray-600);font-size:1.03rem;line-height:2;max-width:750px;margin:0 auto;}
+.stats-row{display:flex;justify-content:center;gap:2rem;margin-top:1.8rem;flex-wrap:wrap;}
+.stat-item{text-align:center;}
+.stat-num{font-size:2rem;font-weight:900;color:var(--emerald);}
+.stat-label{font-size:.8rem;color:var(--gray-600);}
+.levels-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.5rem;margin-bottom:2rem;}
+.level-card{background:white;border-radius:18px;padding:2rem 1.5rem;text-align:center;cursor:pointer;transition:all .35s cubic-bezier(.175,.885,.32,1.275);box-shadow:0 4px 20px rgba(0,0,0,.06);border:2px solid transparent;position:relative;overflow:hidden;}
+.level-card::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;}
+.level-card.beginner::before{background:linear-gradient(90deg,#48bb78,#68d391);}
+.level-card.intermediate::before{background:linear-gradient(90deg,#4299e1,#63b3ed);}
+.level-card.advanced::before{background:linear-gradient(90deg,#ed8936,#f6ad55);}
+.level-card.expert::before{background:linear-gradient(90deg,#9f7aea,#b794f4);}
+.level-card:hover{transform:translateY(-8px) scale(1.01);box-shadow:0 16px 45px rgba(0,0,0,.13);}
+.level-card.beginner:hover{border-color:#48bb78;}
+.level-card.intermediate:hover{border-color:#4299e1;}
+.level-card.advanced:hover{border-color:#ed8936;}
+.level-card.expert:hover{border-color:#9f7aea;}
+.level-icon{font-size:3.2rem;margin-bottom:.9rem;display:block;}
+.level-card h3{font-size:1.25rem;font-weight:800;margin-bottom:.5rem;}
+.level-card p{font-size:.87rem;color:var(--gray-600);line-height:1.7;}
+.level-badge{display:inline-block;padding:.3rem .8rem;border-radius:20px;font-size:.78rem;font-weight:700;margin-top:.8rem;}
+.beginner .level-badge{background:#f0fff4;color:#276749;}
+.intermediate .level-badge{background:#ebf8ff;color:#2c5282;}
+.advanced .level-badge{background:#fffaf0;color:#7b341e;}
+.expert .level-badge{background:#faf5ff;color:#44337a;}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-bottom:2rem;}
+.info-card{background:white;border-radius:16px;padding:1.5rem;box-shadow:0 4px 18px rgba(0,0,0,.06);border-right:4px solid var(--emerald);}
+.info-card.gold-border{border-right-color:var(--gold);}
+.info-card.teal-border{border-right-color:var(--teal);}
+.info-card h4{font-weight:800;color:var(--navy);margin-bottom:.5rem;font-size:1rem;}
+.info-card p{font-size:.9rem;color:var(--gray-600);line-height:1.8;}
+/* QUIZ */
+.quiz-header{background:white;border-radius:16px;padding:1.5rem 2rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:1.5rem;box-shadow:0 4px 20px rgba(0,0,0,.06);flex-wrap:wrap;}
+.quiz-back-btn{background:var(--gray-100);border:none;cursor:pointer;padding:.6rem 1.2rem;border-radius:10px;font-family:'Tajawal',sans-serif;font-weight:700;font-size:.9rem;transition:all .2s;color:var(--navy);}
+.quiz-back-btn:hover{background:var(--gray-200);}
+.quiz-title{font-size:1.35rem;font-weight:800;color:var(--navy);}
+.quiz-progress-wrap{flex:1;min-width:120px;}
+.quiz-progress-bar{background:var(--gray-200);border-radius:10px;height:10px;overflow:hidden;}
+.quiz-progress-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--emerald),var(--teal));transition:width .6s ease;}
+.quiz-counter{font-size:.88rem;color:var(--gray-600);font-weight:700;white-space:nowrap;}
+.question-card{background:white;border-radius:22px;padding:2.5rem;box-shadow:0 8px 35px rgba(0,0,0,.07);margin-bottom:1.5rem;}
+.text-passage{background:linear-gradient(135deg,#f0fff4,#e6f7f2);border-right:5px solid var(--emerald);border-radius:14px;padding:1.6rem;margin-bottom:1.6rem;font-family:'Amiri',serif;font-size:1.1rem;line-height:2.1;color:#1a4731;}
+.text-passage-label{font-size:.78rem;font-weight:800;color:var(--emerald-dark);letter-spacing:1px;margin-bottom:.6rem;font-family:'Tajawal',sans-serif;display:flex;align-items:center;gap:.4rem;}
+.question-text{font-size:1.15rem;font-weight:700;color:var(--navy);margin-bottom:1.5rem;line-height:1.9;border-right:3px solid var(--gold);padding-right:1rem;}
+.options-list{display:grid;gap:.8rem;}
+.option-btn{background:var(--gray-100);border:2px solid var(--gray-200);border-radius:13px;padding:1rem 1.25rem;text-align:right;cursor:pointer;font-family:'Tajawal',sans-serif;font-size:1rem;font-weight:500;transition:all .25s;display:flex;align-items:center;gap:.9rem;color:var(--text-dark);}
+.option-btn:hover:not(:disabled){background:var(--emerald-light);border-color:var(--emerald);transform:translateX(-4px);box-shadow:0 4px 15px rgba(13,158,110,.15);}
+.option-btn.correct{background:#f0fff4;border-color:#48bb78;color:#276749;font-weight:700;}
+.option-btn.wrong{background:#fff5f5;border-color:#fc8181;color:#c53030;}
+.option-btn:disabled{cursor:default;}
+.option-letter{width:34px;height:34px;border-radius:50%;background:var(--gray-200);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.88rem;flex-shrink:0;transition:all .25s;}
+.option-btn.correct .option-letter{background:#48bb78;color:white;}
+.option-btn.wrong .option-letter{background:#fc8181;color:white;}
+.option-btn:hover:not(:disabled) .option-letter{background:var(--emerald);color:white;}
+.feedback-box{border-radius:13px;padding:1.2rem 1.5rem;margin-top:1.25rem;font-weight:600;font-size:1rem;display:none;align-items:flex-start;gap:.75rem;}
+.feedback-box.correct-fb{background:#f0fff4;color:#276749;border:1.5px solid #c6f6d5;}
+.feedback-box.wrong-fb{background:#fff5f5;color:#c53030;border:1.5px solid #fed7d7;}
+.feedback-box.show{display:flex;animation:fadeIn .3s ease;}
+.correct-answer-text{font-size:.9rem;color:#555;margin-top:.4rem;font-weight:500;}
+.btn-row{display:flex;gap:1rem;margin-top:1.5rem;flex-wrap:wrap;align-items:center;}
+.next-btn{background:linear-gradient(135deg,var(--emerald),var(--teal));color:white;border:none;border-radius:13px;padding:1rem 2.5rem;font-family:'Tajawal',sans-serif;font-size:1.05rem;font-weight:700;cursor:pointer;transition:all .3s;display:none;box-shadow:0 4px 18px rgba(13,158,110,.3);}
+.next-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(13,158,110,.4);}
+.next-btn.show{display:inline-flex;align-items:center;gap:.5rem;animation:fadeIn .3s ease;}
+/* RESULTS */
+.results-card{background:white;border-radius:22px;padding:3rem;text-align:center;box-shadow:0 12px 50px rgba(0,0,0,.1);}
+.score-circle{width:150px;height:150px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:2.8rem;font-weight:900;box-shadow:0 10px 35px rgba(0,0,0,.15);}
+.score-circle .score-num{line-height:1;}
+.score-circle .score-label{font-size:.85rem;font-weight:600;opacity:.85;margin-top:.3rem;}
+.score-excellent{background:linear-gradient(135deg,#48bb78,#2f855a);color:white;}
+.score-good{background:linear-gradient(135deg,#4299e1,#2b6cb0);color:white;}
+.score-average{background:linear-gradient(135deg,#ed8936,#c05621);color:white;}
+.score-low{background:linear-gradient(135deg,#fc8181,#c53030);color:white;}
+.results-title{font-size:1.9rem;font-weight:800;color:var(--navy);margin-bottom:.5rem;font-family:'Amiri',serif;}
+.results-subtitle{color:var(--gray-600);margin-bottom:1.5rem;font-size:1rem;}
+.score-breakdown{display:flex;justify-content:center;gap:2rem;margin-bottom:2rem;flex-wrap:wrap;}
+.score-stat{background:var(--gray-100);border-radius:12px;padding:1rem 1.5rem;text-align:center;}
+.score-stat .n{font-size:1.6rem;font-weight:900;}
+.score-stat .l{font-size:.8rem;color:var(--gray-600);}
+.score-stat.c .n{color:#48bb78;}
+.score-stat.w .n{color:#fc8181;}
+.answers-review{text-align:right;margin-top:2rem;border-top:2px solid var(--gray-200);padding-top:1.5rem;}
+.answers-review h3{font-size:1.2rem;font-weight:800;margin-bottom:1.25rem;color:var(--navy);}
+.review-item{background:var(--gray-100);border-radius:13px;padding:1.2rem 1.5rem;margin-bottom:1rem;border-right:5px solid var(--gray-200);}
+.review-item.correct-r{border-right-color:#48bb78;background:#f0fff4;}
+.review-item.wrong-r{border-right-color:#fc8181;background:#fff5f5;}
+.review-q{font-weight:700;margin-bottom:.5rem;font-size:.95rem;}
+.review-q-num{color:var(--emerald);font-weight:900;}
+.review-your-answer{font-size:.87rem;color:var(--gray-600);margin-bottom:.35rem;}
+.review-correct-answer{font-size:.87rem;color:#276749;font-weight:700;}
+.results-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem;}
+.restart-btn{background:linear-gradient(135deg,var(--navy),var(--navy-light));color:white;border:none;border-radius:13px;padding:1rem 2.5rem;font-family:'Tajawal',sans-serif;font-size:1.05rem;font-weight:700;cursor:pointer;transition:all .3s;}
+.restart-btn:hover{transform:translateY(-2px);}
+.other-level-btn{background:linear-gradient(135deg,var(--emerald),var(--teal));color:white;border:none;border-radius:13px;padding:1rem 2rem;font-family:'Tajawal',sans-serif;font-size:1.05rem;font-weight:700;cursor:pointer;transition:all .3s;}
+.other-level-btn:hover{transform:translateY(-2px);}
+.home-btn{background:white;color:var(--navy);border:2px solid var(--gray-200);border-radius:13px;padding:1rem 2rem;font-family:'Tajawal',sans-serif;font-size:1.05rem;font-weight:700;cursor:pointer;transition:all .3s;}
+.home-btn:hover{background:var(--gray-100);}
+/* STRATEGIES */
+.teacher-banner{background:linear-gradient(135deg,var(--navy) 0%,var(--teal) 100%);color:white;border-radius:18px;padding:1.8rem 2rem;display:flex;align-items:center;gap:1.5rem;margin-bottom:2rem;box-shadow:0 8px 30px rgba(26,54,93,.3);}
+.teacher-icon{font-size:2.8rem;}
+.teacher-banner h2{font-size:1.35rem;font-weight:800;margin-bottom:.3rem;}
+.teacher-banner p{opacity:.85;font-size:.92rem;}
+.strategies-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;}
+.strategy-card{background:white;border-radius:18px;padding:1.8rem;box-shadow:0 4px 20px rgba(0,0,0,.06);transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden;}
+.strategy-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;}
+.strategy-card:nth-child(3n+1)::before{background:linear-gradient(90deg,var(--emerald),#68d391);}
+.strategy-card:nth-child(3n+2)::before{background:linear-gradient(90deg,var(--teal),#63b3ed);}
+.strategy-card:nth-child(3n)::before{background:linear-gradient(90deg,var(--gold),#f6c90e);}
+.strategy-card:hover{transform:translateY(-5px);box-shadow:0 12px 35px rgba(0,0,0,.12);}
+.strategy-num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;background:var(--emerald-light);color:var(--emerald-dark);border-radius:50%;font-weight:900;font-size:.95rem;margin-bottom:1rem;font-family:'Amiri',serif;}
+.strategy-card h3{font-size:1.1rem;font-weight:800;color:var(--navy);margin-bottom:.75rem;}
+.strategy-card .desc{color:var(--gray-600);font-size:.91rem;line-height:1.85;margin-bottom:1rem;}
+.steps-list{list-style:none;}
+.steps-list li{padding:.35rem 0;font-size:.87rem;color:#4a5568;display:flex;align-items:flex-start;gap:.5rem;}
+.steps-list li::before{content:'◀';color:var(--emerald);font-size:.55rem;margin-top:.45rem;flex-shrink:0;}
+/* FOOTER */
+.footer{background:linear-gradient(135deg,var(--navy),#0d3d2a);color:white;text-align:center;padding:3rem 1rem;margin-top:3rem;position:relative;overflow:hidden;}
+.footer::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(246,201,14,.08),transparent 60%);}
+.footer-content{position:relative;z-index:1;}
+.footer-initiative{font-size:.9rem;font-weight:600;color:rgba(255,255,255,.7);margin-bottom:.4rem;letter-spacing:1px;}
+.footer-name{font-size:1.6rem;font-weight:900;font-family:'Amiri',serif;margin-bottom:1.2rem;color:white;}
+.footer-divider{width:80px;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:1rem auto;border-radius:2px;}
+.footer-school{color:rgba(255,255,255,.9);font-size:1.1rem;font-weight:700;margin-bottom:.35rem;}
+.footer-principal{color:rgba(255,255,255,.65);font-size:.9rem;}
+@media(max-width:640px){.header h1{font-size:1.9rem}.nav-tab{padding:.8rem .7rem;font-size:.8rem}.question-card{padding:1.5rem 1.2rem}.hero-card{padding:2rem 1.5rem}.results-card{padding:2rem 1.2rem}}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-content">
+    <div class="header-logo">📚</div>
+    <h1>براعم الفهم القرائي</h1>
+    <p class="subtitle">منصة تعليمية تفاعلية لتعزيز مهارات القراءة والفهم</p>
+  </div>
+  <nav class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection('home')">🏠 الرئيسية</button>
+    <button class="nav-tab" onclick="showSection('quiz')">📝 الاختبارات</button>
+    <button class="nav-tab" onclick="showSection('strategies')">🎓 دروس المعلم</button>
+  </nav>
+</header>
+
+<main class="main">
+
+<!-- HOME -->
+<section id="home" class="section active">
+  <div class="hero-card">
+    <h2>🌱 مرحباً بك في براعم الفهم القرائي</h2>
+    <p>منصة تعليمية تفاعلية مصمَّمة لتنمية مهارات الفهم القرائي لدى الطلاب. اختر مستواك وابدأ رحلتك نحو إتقان القراءة والفهم، أو استكشف دروس استراتيجيات الفهم القرائي المخصَّصة للمعلمين والمعلمات.</p>
+    <div class="stats-row">
+      <div class="stat-item"><div class="stat-num">4</div><div class="stat-label">مستويات تعليمية</div></div>
+      <div class="stat-item"><div class="stat-num">40</div><div class="stat-label">سؤالاً تفاعلياً</div></div>
+      <div class="stat-item"><div class="stat-num">10</div><div class="stat-label">استراتيجيات قرائية</div></div>
+    </div>
+  </div>
+  <div class="levels-grid">
+    <div class="level-card beginner" onclick="startQuiz('beginner')">
+      <span class="level-icon">🌱</span>
+      <h3>مستوى مبتدئ</h3>
+      <p>أسئلة بسيطة تختبر الفهم المباشر للنص وتحديد المعلومات الظاهرة</p>
+      <span class="level-badge">10 أسئلة</span>
+    </div>
+    <div class="level-card intermediate" onclick="startQuiz('intermediate')">
+      <span class="level-icon">🌿</span>
+      <h3>مستوى متوسط</h3>
+      <p>أسئلة تتطلب استنتاجاً وربط الأفكار واستخلاص الدروس</p>
+      <span class="level-badge">10 أسئلة</span>
+    </div>
+    <div class="level-card advanced" onclick="startQuiz('advanced')">
+      <span class="level-icon">🌳</span>
+      <h3>مستوى متقدم</h3>
+      <p>أسئلة تحليلية ونقدية تتطلب تفسير النص وتحديد علاقات الأفكار</p>
+      <span class="level-badge">10 أسئلة</span>
+    </div>
+    <div class="level-card expert" onclick="startQuiz('expert')">
+      <span class="level-icon">🏆</span>
+      <h3>مستوى خبير</h3>
+      <p>تحديات إبداعية ونقدية عميقة تستدعي إصدار الأحكام والتقييم</p>
+      <span class="level-badge">10 أسئلة</span>
+    </div>
+  </div>
+  <div class="info-grid">
+    <div class="info-card">
+      <h4>📖 كيف تستخدم المنصة؟</h4>
+      <p>اختر مستواك المناسب ثم اقرأ النص القرائي بعناية وأجب على الأسئلة. ستظهر لك نتيجتك فور إنهاء الاختبار مع مراجعة كاملة للإجابات الصحيحة والخاطئة.</p>
+    </div>
+    <div class="info-card gold-border">
+      <h4>💡 نصيحة للطالب</h4>
+      <p>اقرأ النص القرائي بتأنٍّ قبل الإجابة، وانتبه للكلمات الدالة والعلاقات بين الأفكار. لا تتسرع في الإجابة واستخدم مهارات الاستنتاج والتحليل.</p>
+    </div>
+    <div class="info-card teal-border">
+      <h4>🎓 للمعلم والمعلمة</h4>
+      <p>يمكن توظيف هذه المنصة في حصص النشاط والتعلم الإلكتروني والأنشطة اللاصفية. قسم دروس المعلم يحتوي على استراتيجيات الفهم القرائي كاملة.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="section">
+  <div id="quizContainer">
+    <div style="text-align:center;padding:4rem;color:var(--gray-600)">
+      <div style="font-size:4rem;margin-bottom:1rem">📝</div>
+      <p style="font-size:1.1rem">اختر مستواك من الصفحة الرئيسية لبدء الاختبار</p>
+      <button class="home-btn" style="margin-top:1.5rem" onclick="showSection('home')">← العودة للرئيسية</button>
+    </div>
+  </div>
+</section>
+
+<!-- STRATEGIES -->
+<section id="strategies" class="section">
+  <div class="teacher-banner">
+    <div class="teacher-icon">👩‍🏫</div>
+    <div>
+      <h2>دليل المعلم — استراتيجيات الفهم القرائي</h2>
+      <p>هذا القسم مخصَّص للمعلمين والمعلمات للاستفادة من استراتيجيات الفهم القرائي وتطبيقها في غرفة الصف</p>
+    </div>
+  </div>
+  <div class="strategies-grid">
+    <div class="strategy-card">
+      <div class="strategy-num">١</div>
+      <h3>أسئلة ما قبل القراءة</h3>
+      <p class="desc">مرحلة تمهيدية يطرح فيها المعلم الأسئلة على الطلاب ويتناقش معهم لمساعدتهم في وضع خططهم الخاصة للقراءة وفهم المقروء.</p>
+      <ul class="steps-list">
+        <li>ما الهدف من القراءة؟ (البحث عن معلومة، الاستزادة، الاستعداد للاختبار)</li>
+        <li>ماذا أعرف عن الموضوع مسبقاً؟ (تلخيص ما أعرفه في رؤوس أقلام)</li>
+        <li>أين سأجد ما أبحث عنه؟ (في كامل النص أم في فقرة محددة)</li>
+        <li>ما الذي أحتاجه لأستوعب الموضوع أكثر؟ (ورقة وقلم، هدوء وتركيز)</li>
+        <li>كيف سأتأكد من فهم الموضوع؟ (أجيب عن أسئلة، أعيد قراءة النص)</li>
+      </ul>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-num">٢</div>
+      <h3>القراءة التمهيدية السريعة</h3>
+      <p class="desc">تقوم على أخذ فكرة عامة عن النص المقروء تشمل عناصر النص الرئيسة بهدف زيادة الفهم والإعداد لمرحلة القراءة المركزة.</p>
+      <ul class="steps-list">
+        <li>قراءة مطالع الفقرات وتحديدها</li>
+        <li>قراءة العنوان الرئيس والعناوين الفرعية</li>
+        <li>فحص الصور المصاحبة والرسوم والجداول</li>
+        <li>أخذ فكرة عن بنية النص وطريقة عرض المعلومات</li>
+        <li>تحديد أهداف النص وكلماته المهمة وكتابة عناوين واضحة</li>
+      </ul>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-num">٣</div>
+      <h3>القراءة المتعمقة (روبنسون)</h3>
+      <p class="desc">إحدى استراتيجيات ما وراء المعرفة، تُعين الطلاب على تحديد الهدف من القراءة وتنظيم المعلومات المكتسبة وتحسين مهارات الفهم.</p>
+      <ul class="steps-list">
+        <li><b>أستطلع:</b> قراءة مطالع الفقرات لتحديد الأفكار الرئيسة</li>
+        <li><b>أسأل:</b> تحويل الأفكار الرئيسة إلى أسئلة وكتابتها</li>
+        <li><b>أقرأ:</b> قراءة الموضوع بتركيز بحثاً عن إجابات الأسئلة</li>
+        <li><b>أجيب:</b> غلق الكتاب والإجابة من الذاكرة</li>
+        <li><b>أراجع:</b> مراجعة الإجابات ومقارنتها بمعلومات النص</li>
+      </ul>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-num">٤</div>
+      <h3>أسئلة ما بعد القراءة</h3>
+      <p class="desc">بعد الانتهاء من قراءة النص يُقوّم القارئ مستواه في فهم النص المقروء من خلال الإجابة عن خمسة أسئلة تتعلق بمحتوى النص.</p>
+      <ul class="steps-list">
+        <li>هل أنا بحاجة إلى مزيد من المعلومات؟ (تفاصيل إضافية)</li>
+        <li>هل أجبت عن جميع الأسئلة؟ وكيف أجيب عمّا لم أجد جواباً له؟</li>
+        <li>هل إجاباتي صحيحة؟ (مطابقتها مع النص ومراجعتها)</li>
+        <li>ما مدى كفاية الملخص؟ (يحوي الأفكار الرئيسة ومنظمات بصرية)</li>
+        <li>متى موعد المراجعة اللاحقة؟ (تحديد المدة)</li>
+      </ul>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-num">٥</div>
+      <h3>التنبؤ والتساؤل</h3>
+      <p class="desc">يُقصد بالتنبؤ التخمين أو التوقع حول محتوى النص استناداً إلى المعرفة السابقة من خلال مكونات النص كالعناوين والصور المصاحبة.</p>
+      <ul class="steps-list">
+        <li><b>التنبؤ:</b> صياغة توقعات حول النص قبل قراءته</li>
+        <li><b>التحقق:</b> التحقق من صحة التنبؤات بعد القراءة</li>
+        <li><b>التساؤل:</b> طرح أسئلة حول الأفكار والمصطلحات والعلاقات</li>
+      </ul>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-num">٦</div>
+      <h3>عائلة الكلمة</h3>
+      <p class="desc">تعتمد على الاشتقاق من جذر الكلمة بهدف توضيح المعاني الدلالية المختلفة. مثال: كَتَبَ — كُتُب — كاتب — كتابة — مكتوب — مكتبة.</p>
+      <ul class="steps-list">
+        <li><b>التهيئة:</b> طرح أسئلة حول موضوع النص لجذب الانتباه</li>
+        <li><b>العرض:</b> قراءة النص وعرض مخطط عائلة الكلمة أمام الطلاب</li>
+        <li><b>التطبيق:</b> اختيار كلمة هدف وتوجيه الطلاب لإيجاد مشتقاتها</li>
+        <li><b>الغلق:</b> إضافة الطلاب كلمات أخرى للمخطط في المنزل</li>
+      </ul>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-num">٧</div>
+      <h3>شبكة المفردات</h3>
+      <p class="desc">تعتمد على حصر أكبر قدر من الكلمات المرتبطة بالكلمة الرئيسة. مثال: صحراء — (شمس، رمال، واحة، كثبان، صبار، جمل، ضب...).</p>
+      <ul class="steps-list">
+        <li><b>التهيئة:</b> جذب انتباه الطلاب وإثارة دافعيتهم</li>
+        <li><b>العرض:</b> قراءة النص وعرض مخطط شبكة المفردات</li>
+        <li><b>التطبيق:</b> اختيار كلمة مناسبة وبناء الشبكة جماعياً</li>
+        <li><b>الغلق:</b> بناء الطلاب في مجموعات تعاونية شبكة مبتكرة</li>
+      </ul>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-num">٨</div>
+      <h3>الخرائط المعرفية</h3>
+      <p class="desc">إعادة تنظيم النص المقروء في شكل رسوم بيانية وتخطيطية تضع التفاصيل الجزئية في علاقة مع الأفكار الرئيسة والمفاهيم الفرعية.</p>
+      <ul class="steps-list">
+        <li><b>التهيئة:</b> طرح أسئلة حول موضوع النص القرائي</li>
+        <li><b>العرض:</b> تحديد الفكرة العامة ونوع الخريطة المناسبة</li>
+        <li><b>التطبيق:</b> بناء الخريطة بالتعاون بين المعلم والطلاب</li>
+        <li><b>الغلق:</b> عرض منتجات الطلاب واختيار أفضلها مرجعاً للدرس</li>
+      </ul>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-num">٩</div>
+      <h3>تحليل النص</h3>
+      <p class="desc">مجموعة من الخطوات لبيان معنى النص وتفسير أجزائه. يمر بثلاثة مستويات: الحرفي والتفسيري والنقدي للتمكن من فهمه الكامل.</p>
+      <ul class="steps-list">
+        <li><b>التحليل الحرفي:</b> تحديد الأفكار الرئيسة والتفاصيل وتسلسل الأحداث</li>
+        <li><b>التحليل التفسيري:</b> التنبؤ بالنتائج وتحديد الأسباب وسمات الشخصيات</li>
+        <li><b>التحليل النقدي:</b> التمييز بين الحقيقة والرأي وتحديد البرهان والدليل</li>
+      </ul>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-num">١٠</div>
+      <h3>التساؤل الذاتي</h3>
+      <p class="desc">إحدى استراتيجيات ما وراء المعرفة، تُزيد من الوعي الذاتي بالعمليات العقلية أثناء القراءة وتجعل الطالب أكثر اندماجاً مع المعلومات.</p>
+      <ul class="steps-list">
+        <li><b>تمييز الأفكار الرئيسة:</b> العنوان، نوع النص، عدد الفقرات وعناوينها</li>
+        <li><b>صياغة الأسئلة:</b> تحويل الأفكار الرئيسة إلى أسئلة محددة</li>
+        <li><b>الإجابة:</b> الإجابة عن الأسئلة بالاستعانة بما ورد في النص</li>
+        <li><b>التحقق:</b> هل الأفكار وافية؟ هل الأسئلة كافية؟ هل الإجابات صحيحة؟</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-initiative">✨ مبادرة تعليمية مقدَّمة من رائدة النشاط</div>
+    <div class="footer-name">ليلى عمر حكمي</div>
+    <div class="footer-divider"></div>
+    <div class="footer-school">روضة المنار وابتدائية ومتوسطة بطحان</div>
+    <br>
+    <div class="footer-principal">مديرة المدرسة: منال الحربي</div>
+  </div>
+</footer>
+
+<script>
+const quizData={beginner:{title:"🌱 المستوى المبتدئ",color:"#48bb78",questions:[{passage:"في يومِ صيفٍ حارٍّ عطِشَ الغرابُ كثيراً، وبحثَ عن الماءِ فلم يجِدْه، وبعد بحثٍ طويلٍ وجَدَ جرَّةً فيها ماءٌ، وحاوَلَ أن يصِلَ إلى الماءِ بمنقارِه فلم يستطع.",question:"في أيِّ فصلٍ من الفصول حدثَت القصة؟",options:["فصل الشتاء","فصل الصيف","فصل الخريف","فصل الربيع"],answer:1},{passage:"في يومِ صيفٍ حارٍّ عطِشَ الغرابُ كثيراً، وبعد بحثٍ طويلٍ وجَدَ جرَّةً فيها ماء. نظَرَ حوله فوجَدَ حجارةً صغيرة، فأخذَ يُلقي الحجارةَ داخلَ الجرَّةِ حتى ارتفَعَ الماءُ وشرِبَ حتى ارتوى.",question:"أينَ وجَدَ الغرابُ الماءَ؟",options:["في نهر","في جرَّة","في شجرة","في بئر"],answer:1},{passage:"في يومِ صيفٍ حارٍّ عطِشَ الغرابُ كثيراً. نظَرَ حوله فوجَدَ حجارةً صغيرة، فأخذَ يُلقي الحجارةَ داخلَ الجرَّةِ حتى ارتفَعَ الماءُ وشرِبَ حتى ارتوى.",question:"كيفَ تمكَّنَ الغرابُ من شُربِ الماء؟",options:["كسَرَ الجرَّة","أضافَ الحجارةَ داخلَ الجرَّةِ ليرتفعَ الماء","طلَبَ المساعدةَ من طيورٍ أخرى","انتظَرَ حتى امتلأَت الجرَّةُ بالمطر"],answer:1},{passage:"كانَ هناكَ ثعلبٌ صغيرٌ أرادَ أن يُجرِّبَ مهارتَه في الصيدِ، فسارَ نحوَ مجموعةٍ من الأرانبِ الصغار، واقتَرَبَ منهم، فشَعَرَ بالخوف.",question:"ما الذي أرادَ الثعلبُ الصغيرُ أن يُجرِّبَه؟",options:["مهارتَه في السباحة","مهارتَه في الصيد","مهارتَه في الرسم","مهارتَه في الغناء"],answer:1},{passage:"تظاهَرَ الثعلبُ الصغيرُ بالموتِ وفاهُ مفتوح، فأفلَتَ الأرنبُ الصغيرُ ونجا، ونجَحَت خطَّةُ والدِه.",question:"بمَ تظاهَرَ الثعلبُ الصغيرُ؟",options:["بالنوم","بالموت","بالمرض","بالغضب"],answer:1},{passage:"القراءةُ ليسَت هوايةً كما هو شائع، وليسَت ترَفاً يملأُ المرءُ فيه وقتَ فراغِه، بل هي أداةُ المعرفةِ الأولى التي تبني فكرَ الإنسانِ وقِيَمَه وسلوكَه.",question:"ما الذي تبنيه القراءةُ في الإنسانِ حسبَ النص؟",options:["الجسمَ والصحة","الفكرَ والقِيَمَ والسلوك","الثروةَ والمال","المهاراتِ الرياضية"],answer:1},{passage:"كانَ هناكَ سنجبٌ صغيرٌ يُدعى (سنجوب) أحَبَّ يوماً أن يمشيَ مع أمِّه في الغابةِ القريبةِ لرؤيةِ الأشجارِ وورودِ الربيع.",question:"ما اسمُ الشخصيةِ الرئيسةِ في هذه القصة؟",options:["سنجاب","سنجوب","سنبل","سنبلة"],answer:1},{passage:"مرَّت أمُّه وسنجوبُ على بستانٍ فيه الكثيرُ من الورودِ بألوانِها المختلفةِ والجميلة، فقالَت الأمُّ: ما أجمَلَ هذه الورودَ! أنا أُحبُّها كثيراً يا سنجوب.",question:"ماذا وجَدَ سنجوبُ وأمُّه في البستان؟",options:["أشجاراً مثمرة","وروداً بألوانٍ مختلفة","حيواناتٍ صغيرة","نهراً جميلاً"],answer:1},{passage:"قالَت النحلةُ لسنجوب: هذه الوردةُ بيتي، أنا أعيشُ هنا، وإذا قطَفتَها لن يُصبِحَ لديَّ بيتٌ أؤوي إليه. فحَزِنَ سنجوبُ وقال: لن أقطِفَها أيتُها النحلة.",question:"لماذا طلَبَت النحلةُ من سنجوبَ ألَّا يقطِفَ الوردة؟",options:["لأن الوردةَ غالية","لأن الوردةَ بيتُها","لأن الوردةَ جميلة","لأن سنجوبَ صغير"],answer:1},{passage:"بالقراءةِ تنمو مدارِكُ الإنسان، ويكتَمِلُ وعيُه، وبها يتحَصَّنُ لمواجَهةِ الجهلِ والخرافاتِ والأوهام، ومن خلالِها يعرِفُ أخبارَ الماضي وما كانَ فيه ليتَلَمَّسَ منه المواعِظَ والعِبَرَ والدروس.",question:"ماذا يعرِفُ الإنسانُ من خلالِ القراءةِ وَفقَ النص؟",options:["أخبارَ الماضي فقط","أسعارَ السوق","أخبارَ الماضي وأحوالَ حاضِرِه","أخبارَ المستقبلِ فقط"],answer:2}]},intermediate:{title:"🌿 المستوى المتوسط",color:"#4299e1",questions:[{passage:"في يومِ صيفٍ حارٍّ عطِشَ الغرابُ كثيراً، وبعد بحثٍ طويلٍ وجَدَ جرَّةً فيها ماء. نظَرَ حوله فوجَدَ حجارةً صغيرة، فأخذَ يُلقي الحجارةَ داخلَ الجرَّةِ حتى ارتفَعَ الماءُ وشرِبَ حتى ارتوى.",question:"ما الذي يدُلُّ عليه الغرابُ في هذه القصة؟",options:["الكسَلُ والخمول","الذكاءُ والحيلة","الخوفُ والجُبن","الطَّمَعُ والأنانية"],answer:1},{passage:"تظاهَرَ الثعلبُ الصغيرُ بالموتِ وفاهُ مفتوح، فأفلَتَ الأرنبُ الصغيرُ ونجا. ونجَحَت خطَّةُ الوالد.",question:"لماذا تظاهَرَ الثعلبُ الصغيرُ بالموتِ حينَ جاءَ الأب؟",options:["لأنه كانَ تعباً","لأنه أرادَ أن يُخيِّفَ الأرانب","لأنه خافَ حينَ جاءَ الأبُ وخطَّطَ للنجاة","ليُخادِعَ الأرانبَ ويترُكَها تهرُب"],answer:2},{passage:"قالَت الحمامةُ المطوَّقةُ لصواحِبِها: إن كلَّ واحدةٍ منَّا تُفكِّرُ في النجاةِ بمُفرَدِها ستَتعَبُ ولن تنجوَ أيٌّ منَّا. علينا أن نتعاوَنَ ونَقلَعَ الشبكةَ من الأرضِ معاً.",question:"ما الدرسُ الرئيسيُّ المستفادُ من قولِ الحمامةِ المطوَّقة؟",options:["أهميةُ السرعةِ في الهروب","قوَّةُ التعاونِ والعملِ الجماعي","الاعتمادُ على الذاتِ فقط","قوَّةُ الحمامةِ المطوَّقةِ وحدَها"],answer:1},{passage:"القراءةُ عمليةٌ معرفيةٌ تستَنِدُ على تفكيكِ رموزٍ (حروف) لتكوينِ معنى، والوصولِ إلى مرحلةِ الفهمِ والإدراك. وهي كذلكَ وسيلةٌ للتواصُلِ والفهم.",question:"ما المقصودُ بالقراءةِ وَفقَ تعريفِ النص؟",options:["عمليةٌ بدنيةٌ فقط","عمليةٌ معرفيةٌ لتفكيكِ الرموزِ وتكوينِ المعنى","عمليةٌ ترفيهية","مهارةُ الكتابةِ والرسم"],answer:1},{passage:"شارَكَت المملكةُ في اختبارِ PIRLS لقياسِ مدى تقدُّمِ القراءةِ. وقد صُنِّفَت المملكةُ في المستوى المنخفَضِ بمتوسِّطِ أداءٍ (430) درجةً في عامَي 2011 و2016، ثمَّ ارتَفَعَ في عامِ 2021 ليصِلَ إلى (449) درجة.",question:"ما الاتجاهُ العامُّ لأداءِ المملكةِ في اختبارِ PIRLS؟",options:["انخَفَضَ باستمرار","بَقِيَ ثابتاً","ارتَفَعَ بمرورِ الوقت","تحسَّنَ كثيراً وتجاوَزَ المتوسِّط"],answer:2},{passage:"كانَ هناكَ سنجبٌ صغيرٌ يُدعى (سنجوب) أحَبَّ يوماً أن يمشيَ مع أمِّه في الغابةِ القريبةِ لرؤيةِ الأشجارِ وورودِ الربيع.",question:"ما الوقتُ الذي تجري فيه أحداثُ القصةِ بناءً على الدلائل؟",options:["فصلُ الشتاء","فصلُ الخريف","فصلُ الصيف","فصلُ الربيع"],answer:3},{passage:"حاوَلَت الحماماتُ السيرَ في اتِّجاهٍ واحدٍ حتى انقَطَعَت الشبكةُ من الأرضِ وتحرَّرَت الحمامات.",question:"لماذا نجَحَت خطَّةُ الحمامةِ المطوَّقةِ دونَ خطَّةِ الحماماتِ الأخريات؟",options:["لأنها أقوى من الأخريات","لأنها اعتَمَدَت على التعاونِ الجماعي","لأنها أسرعُ في الطيران","لأن الصيَّادينَ تركوها"],answer:1},{passage:"وبناءً على هذه الاستراتيجيةِ يطرحُ الفردُ أسئلةً عديدةً على نفسِه في أثناءِ معالجتِه الموضوعَ المدروس، وبهذا يكونُ أكثرَ اندماجاً مع المعلوماتِ التي يتعلَّمُها.",question:"ما الغرضُ الرئيسيُّ من استراتيجيةِ التساؤلِ الذاتي؟",options:["تسريعُ القراءة","زيادةُ الوعيِ الذاتيِّ بالعملياتِ العقليةِ أثناءَ الفهم","حفظُ النص","تعلُّمُ المفرداتِ الجديدة"],answer:1},{passage:"أخَذَ الغرابُ يُلقي الحجارةَ داخلَ الجرَّةِ حتى ارتَفَعَ الماءُ وشَرِبَ. وكانَ يرى الماءَ يرتَفِعُ بعدَ كلِّ حجارة.",question:"ما العلاقةُ بينَ إضافةِ الحجارةِ وارتفاعِ الماءِ في الجرة؟",options:["لا توجَدُ علاقة","ازدادَ ارتفاعُ الماءِ بإضافةِ الحجارة","نقَصَ الماءُ بإضافةِ الحجارة","ظلَّ الماءُ ثابتاً"],answer:1},{passage:"قالَت النحلةُ: هذه الوردةُ بيتي. قالَ سنجوبُ: لن أقطِفَها. وشكَرَت النحلةُ سنجوبَ بِفرَح.",question:"ما الدرسُ الأخلاقيُّ الذي يُعلِّمُنا إيَّاه سنجوب؟",options:["الجُبنُ والخوف","الطَّمَعُ وحبُّ الاستحواذ","التضحيةُ واحترامُ حقوقِ الآخرين","الأنانيةُ وحبُّ النفس"],answer:2}]},advanced:{title:"🌳 المستوى المتقدم",color:"#ed8936",questions:[{passage:"بعدَ انتهاءِ الحمامةِ المطوَّقةِ من قصَّتِها، نظَرَت الحمامةُ المطوَّقةُ بعَينِها في المكانِ وقالَت: انظُرنَ، هناكَ جُحرٌ لفأرٍ أعرِفُه قريبٌ من قارعةِ الطريق.",question:"ما الذي يدُلُّ على ذكاءِ الحمامةِ المطوَّقةِ في هذه الفقرة؟",options:["أنها طارَت بسرعة","أنها تذَكَّرَت الفأرَ وجُحرَه وخطَّطَت للنجاة","أنها كانَت أقوى الحمامات","أنها طَلَبَت المساعدةَ فوراً"],answer:1},{passage:"يُعَدُّ الفهمُ القرائيُّ من أهمِّ مهاراتِ القراءةِ بل هو غايَتُها، والتمَكُّنُ من مهاراتِ الأداءِ القرائيِّ لا يُغني عن التمَكُّنِ من مهاراتِ الفهمِ القرائي، فالعلاقةُ وثيقةٌ بينَ القراءةِ الجيِّدةِ والفهم.",question:"ما الاستنتاجُ الذي يمكِنُ استخلاصُه من هذه الفقرة؟",options:["الأداءُ القرائيُّ أهمُّ من الفهم","الفهمُ هو الهدفُ الأسمى من القراءة","القراءةُ والفهمُ مهارتانِ منفصِلَتانِ تماماً","الفهمُ لا يتطلَّبُ جودةً في الأداء"],answer:1},{passage:"نتيجةَ المعرفةِ المتزايدةِ حولَ الزلزال، يجِبُ أن تُصمَّمَ المبانيِ لتصمُدَ في وجهِ الزلزالِ وتكونَ قادرةً على مقاومةِ آثارِه، إضافةً إلى تحديثِ المباني القائمة.",question:"ما الرأيُ الذي يطرحُه النصُّ لحمايةِ المبانيِ من الزلازل؟",options:["التنبُّؤُ بالزلزالِ قبلَ حدوثِه","تصميمُ المبانيِ لمقاومةِ الزلازلِ وتحديثُ القائمِ منها","الابتعادُ عن المناطقِ الزلزالية","بناءُ مبانٍ من موادَّ خاصَّة"],answer:1},{passage:"القراءةُ ليسَت هوايةً كما هو شائع، بل هي أداةُ المعرفةِ الأولى التي تبني فكرَ الإنسانِ وقِيَمَه وسلوكَه، وإلَّا لما كانَت هي الكلمةُ الأولى التي نزَلَت في وحيِ السماء.",question:"ما الحُجَّةُ التي يستَنِدُ إليها الكاتبُ لإثباتِ أهميةِ القراءة؟",options:["كثرةُ الكتُبِ المتاحة","أن القراءةَ كانَت الكلمةَ الأولى في الوحيِ الإلهي","أن القراءةَ مهارةٌ سهلةٌ للجميع","أن القراءةَ وسيلةٌ للترفيه"],answer:1},{passage:"تُعرَّفُ استراتيجيةُ الخرائطِ المعرفيةِ بأنَّها إعادةُ تنظيمِ النصِّ المقروءِ في شكلِ رسومٍ بيانيةٍ وتخطيطية، تقومُ على وضعِ التفاصيلِ الجزئيةِ في علاقةٍ مع الأفكارِ الرئيسة.",question:"ما الغايةُ الأساسيةُ من استراتيجيةِ الخرائطِ المعرفية؟",options:["جعلُ النصِّ أطول","إعادةُ تنظيمِ المعلوماتِ بصرياً لتعزيزِ الفهم","حفظُ النصِّ عن ظهرِ قلب","كتابةُ ملخَّصٍ نصِّي"],answer:1},{passage:"في عامِ 2000 اكتَشَفَ العلماءُ أنسجةً جيِّدةَ الحفظِ تعودُ إلى ديناصورِ الهادروصور، وكشَفَت الحفرياتُ عن احتواءِ العيِّنةِ على أنسجةٍ عضليةٍ للكتف، وأنسجةٍ من الجلد، وأنسجةً نادرةً من اللوزتين.",question:"ما الأهميةُ العلميةُ لاكتشافِ الأنسجةِ الرخوةِ في حفرياتِ الديناصورات؟",options:["معرفةُ لونِ الديناصوراتِ فقط","تحديدُ ما إذا كانَت الديناصوراتُ من ذواتِ الدمِّ الحارِّ أو البارد","معرفةُ وزنِ الديناصوراتِ بدقَّة","تحديدُ صوتِ الديناصورات"],answer:1},{passage:"قالَت الحمامةُ المطوَّقةُ: علينا أن نتعاوَنَ. ولو لم تستَجِبِ الحماماتُ لخطَّتِها ماذا كانَ سيحدُث؟",question:"ماذا كانَ سيحدُثُ لو لم تستَجِبِ الحماماتُ لخطَّةِ الحمامةِ المطوَّقة؟",options:["كانَت ستُغادِرُ المكانَ وحدَها","كنَّ سيمُتنَ جوعاً وعطَشاً في الشبكة","كانَ الصيَّادونَ سيُحرِّرُونَهنَّ","كانَ الفأرُ سيتدخَّلُ ويُنقِذُهنَّ وحدَه"],answer:1},{passage:"ويمُرُّ تحليلُ النصِّ بثلاثةِ مستويات؛ للتمكُّنِ من فهمِه: المستوى الحرفي، والمستوى التفسيري، والمستوى النقدي.",question:"إذا طُلِبَ منكَ تحديدُ سببِ حدثٍ معيَّنٍ في النصّ، أيُّ مستوىً تستخدِم؟",options:["المستوى الحرفي لأنه يحدِّدُ الأفكار","المستوى التفسيري لأنه يتضمَّنُ تحديدَ الأسبابِ والنتائج","المستوى النقدي لأنه يُصدِرُ الأحكام","لا يوجَدُ مستوىً مناسِب"],answer:1},{passage:"أثبَتَت البروتيناتُ التي عُثِرَ عليها في أنسجةِ ديناصورِ التيرانوصورَ وجودَ علاقةٍ بينَ الديناصوراتِ والطيور. كما كانَ نوعُ الكولاجينِ أكثرَ تطابُقاً مع كولاجينِ الدجاج.",question:"ما الاستنتاجُ العلميُّ الذي يدعَمُه النصُّ حولَ العلاقةِ بينَ الطيورِ والديناصورات؟",options:["الطيورُ تطوَّرَت من أنواعٍ أخرى","تشابُهُ الكولاجينِ يدعَمُ فرضيةَ التشابُهِ التطوُّريِّ بينَ الديناصوراتِ والطيور","الديناصوراتُ والطيورُ كائناتٌ مختلفةٌ تماماً","التشابُهُ بينَ الديناصوراتِ وأسماكِ القِرشِ أقوى"],answer:1},{passage:"ولا يزالُ الليلُ حاضِراً في الأدبِ العربيِّ بصُوَرِه وألوانِه وأشكاله، يُغري الشعراءَ بهدوئِه وصمتِه. وقد تعدَّدَت دلالاتُه وأبعادُه ووظائفُه الرمزيةُ.",question:"ما الذي يجعَلُ الليلَ مصدرَ إلهامٍ للشعراءِ العربِ وَفقَ النص؟",options:["طولُ الليلِ وبرودَتُه","هدوءُه وصمتُه وتعدُّدُ دلالاتِه الرمزية","ظلامُه الكثيف","النجومُ التي تُزيِّنُه"],answer:1}]},expert:{title:"🏆 مستوى الخبير",color:"#9f7aea",questions:[{passage:"القراءةُ ليسَت هوايةً كما هو شائع، بل هي أداةُ المعرفةِ الأولى التي تبني فكرَ الإنسانِ وقِيَمَه وسلوكَه، وإلَّا لما كانَت هي الكلمةُ الأولى التي نزَلَت في وحيِ السماءِ على خاتَمِ أنبياءِ اللهِ ورُسُله.",question:"قيِّم هذه العبارة: القراءةُ أداةُ المعرفةِ الأولى، مستَنِداً إلى الحُجَجِ الواردةِ في النص.",options:["عبارةٌ خاطئةٌ لأن التجربةَ أهمُّ من القراءة","عبارةٌ دقيقةٌ تدعَمُها حُجَّةٌ دينيةٌ قويةٌ: نزولُ الوحيِ بكلمةِ اقرأ","عبارةٌ صحيحةٌ جزئياً لأن الحسابَ أيضاً مهم","عبارةٌ مُبالَغٌ فيها ولا دليلَ عليها"],answer:1},{passage:"نتيجةَ المعرفةِ المتزايدةِ حولَ الزلزالِ، يجِبُ أن تُصمَّمَ المباني لتصمُدَ في وجهِ الزلزال، إضافةً إلى تحديثِ المباني القائمة. كما يمكِنُ تقليلُ الدمارِ ببناءِ الجسورِ بطبقاتٍ خرسانيةٍ مدعومةٍ بالحديد.",question:"ناقِشِ الموقِفَ العلميَّ: هل يكفي تصميمُ المباني فقط لمواجَهةِ الزلازل؟",options:["نعم، التصميمُ الجيِّدُ وحدَه يحُلُّ المشكلةَ تماماً","لا، النصُّ يطرَحُ حلولاً متعدِّدةً تشمَلُ التصميمَ وتحديثَ المبانيِ وتقنياتِ البناء","النصُّ يرى أن الزلازلَ لا يمكِنُ مواجَهَتُها إطلاقاً","النصُّ يُهمِلُ أهميةَ الإنذارِ المبكِّر"],answer:1},{passage:"قالَت الحمامةُ المطوَّقة: لي عليهنَّ حقٌّ ولهنَّ عليَّ حقٌّ؛ أما حقِّي عليهنَّ فطاعةُ كلامي وتوجيهاتي، وأما حقُّهنَّ عليَّ فأن أحميَهنَّ وأقودَهنَّ إلى خيرِ الأمور.",question:"أيُّ مبدأٍ قياديٍّ تُجسِّدُه قولُ الحمامةِ المطوَّقة؟",options:["السيطرةُ المُطلَقةُ والقوَّة","المسؤوليةُ المتبادَلةُ والقيادةُ التشاركية","الخوفُ كأداةِ قيادة","الاستقلاليةُ التامَّةُ لكلِّ فرد"],answer:1},{passage:"والشعراءُ يُصوِّرونَ الليلَ بألوانٍ مختلفة؛ فالليلُ عندَ ابنِ المعتَزِّ شُبِّهَ بالكُحلِ لشِدَّةِ سوادِه، وشبَّهَ آخَرُ سوادَ الليلِ بالفحم. ويشتَرِكانِ في وصفِ الليلِ بالسوادِ.",question:"حلِّل الفرقَ بينَ توظيفِ الليلِ عندَ شاعِرَينِ في النصّ وما يشتَرِكانِ فيه.",options:["كلاهما يصِفُ الليلَ بالضوءِ والبهجة","يختَلِفانِ في الصورةِ (كُحلٌ وفحم) ويشتَرِكانِ في توصيفِ الليلِ بالسواد","كلاهما يرى في الليلِ رمزاً للأمل","لا يوجَدُ أيُّ تشابُهٍ بينَهما"],answer:1},{passage:"قالَت الحمامةُ: وهَبَ اللهُ العقلَ لكي أستعمِلَه على أفضَلِ ما يجِب، عندَ وقوعِ ما يقَعُ عليَّ من أمرِ قضائِه.",question:"ما الدلالةُ العميقةُ لقولِ الحمامة: وهَبَ اللهُ العقلَ لكي أستعمِلَه؟",options:["الإشارةُ إلى أن القوَّةَ الجسديةَ هي الأهم","تجسيدُ مبدأِ التوكُّلِ مع الأخذِ بالأسبابِ واستخدامِ العقل","الاستسلامُ لقضاءِ اللهِ دونَ فعل","أهميةُ طلبِ المساعدةِ من الآخرينَ دائماً"],answer:1},{passage:"ويمُرُّ تحليلُ النصِّ بثلاثةِ مستويات: المستوى الحرفي، والمستوى التفسيري، والمستوى النقدي. ويُعَدُّ المستوى النقديُّ أعلى مستوياتِ التفكيرِ القرائي.",question:"إذا طُلِبَ منكَ الحكمُ على قيمةِ فكرةٍ في نصّ، أيُّ مستوىً تستخدِم؟",options:["المستوى الحرفي لأنه يحدِّدُ الأفكار","المستوى التفسيري لأنه يُفسِّرُ المعاني","المستوى النقدي لأنه يتضمَّنُ إصدارَ الأحكامِ والتقييم","لا يوجَدُ مستوىً مناسِب"],answer:2},{passage:"ولا يمكِنُ توقُّعُ وقتِ حدوثِ الزلزالِ أو منعِ حدوثِه حتى الآن. وتحديثُ المباني القائمةِ إلزاميٌّ لأن كثيراً من المبانيِ بُنِيَت دونَ مراعاةِ متطلَّباتِ مقاومةِ الزلازل.",question:"قيِّم الموقِفَ الأخلاقيَّ والعلميَّ المتضمَّنَ في إلزاميةِ تحديثِ المباني القائمة.",options:["هو قرارٌ اقتصاديٌّ بحتٌ لرفعِ قيمةِ العقارات","يعكِسُ مسؤوليةً أخلاقيةً نحوَ سلامةِ الإنسانِ وموقِفاً علمياً استباقياً","هو قرارٌ سياسيٌّ غيرُ علمي","لا داعيَ له لأن الزلازلَ نادرةُ الحدوث"],answer:1},{passage:"قالَت الحمامةُ الصغيرةُ وهي تبكي: أخشى أنَّنا لن نستطيعَ الخروج. قالَت الحمامةُ المطوَّقةُ: اهدَأنَ وتذكَّرنَ أنكنَّ كُنتنَّ تُبلِينَ بلاءً رائعاً حينَ استطَعتنَّ قلعَ الشبكةِ من الأرض.",question:"ماذا تكشِفُ ردَّةُ فعلِ الحمامةِ المطوَّقةِ على حُزنِ الحماماتِ عن طريقةِ قيادَتِها؟",options:["تتجاهَلُ مشاعرَ الآخرينَ تماماً","تُعزِّزُ الثقةَ بالنفسِ الجماعيةِ وتُذكِّرُ بالإنجازاتِ لرفعِ الروحِ المعنوية","تُثبِّطُ الحماماتِ وتزيدُ من خوفِها","تطلُبُ منهنَّ الاستسلام"],answer:1},{passage:"اكتَشَفَ العلماءُ في بداياتِ القرنِ العشرين عيِّناتٍ لأنسجةٍ رخوةٍ تعودُ إلى ديناصورٍ آخر. وقد مكَّنَت العلماءَ من تكوينِ رؤىً جديدةٍ للإجابةِ عن التساؤلاتِ القديمة.",question:"ما الاستنتاجُ المنطقيُّ من تطوُّرِ التقنياتِ المستخدَمةِ في تحليلِ الأنسجةِ الرخوة؟",options:["أن علمَ الحفرياتِ وصَلَ إلى نهايَتِه","أن التقنياتِ الجديدةَ تفتَحُ آفاقاً علميةً لفهمِ الكائناتِ القديمة","أن الديناصوراتِ أشبَهُ بالأسماكِ","أن الحفرياتِ القديمةَ أكثرُ أهميةً من الجديدة"],answer:1},{passage:"يُعَدُّ الفهمُ القرائيُّ من أهمِّ مهاراتِ القراءةِ بل هو غايَتُها، والتمَكُّنُ من مهاراتِ الأداءِ القرائيِّ لا يُغني عن التمَكُّنِ من مهاراتِ الفهمِ القرائي. كما يُعَدُّ الفهمُ مطلَباً لُغوياً وتعليمياً وتربوياً.",question:"هل يمكِنُ لقارئٍ أن يكونَ ماهِراً في الأداءِ دونَ أن يفهَمَ ما يقرأ؟ ادعَم رأيَك.",options:["نعم يمكِنُ ذلك، الأداءُ مهارةٌ مستقِلَّة","نعم لكنَّه يفقِدُ الغايةَ من القراءةِ وهي الفهمُ الذي هو جوهرُها","لا توجَدُ علاقةٌ بينَ الأداءِ والفهم","الأداءُ الجيِّدُ يضمَنُ الفهمَ الجيِّدَ دائماً"],answer:1}]}};
+
+let currentLevel=null,currentQuestion=0,score=0,userAnswers=[],answered=false;
+
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  ['home','quiz','strategies'].forEach((s,i)=>{if(s===id)document.querySelectorAll('.nav-tab')[i].classList.add('active');});
+}
+
+function startQuiz(level){
+  currentLevel=level;currentQuestion=0;score=0;userAnswers=[];answered=false;
+  showSection('quiz');renderQuestion();
+}
+
+function renderQuestion(){
+  const data=quizData[currentLevel];
+  const q=data.questions[currentQuestion];
+  const total=data.questions.length;
+  const letters=['أ','ب','ج','د'];
+  const pct=Math.round((currentQuestion/total)*100);
+  document.getElementById('quizContainer').innerHTML=`
+    <div class="quiz-header">
+      <button class="quiz-back-btn" onclick="showSection('home')">← الرئيسية</button>
+      <div><div class="quiz-title">${data.title}</div></div>
+      <div class="quiz-progress-wrap"><div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${pct}%"></div></div></div>
+      <div class="quiz-counter">السؤال ${currentQuestion+1} / ${total}</div>
+    </div>
+    <div class="question-card">
+      <div class="text-passage"><div class="text-passage-label">📖 النص القرائي</div>${q.passage}</div>
+      <div class="question-text">${currentQuestion+1}. ${q.question}</div>
+      <div class="options-list" id="optionsList">
+        ${q.options.map((opt,i)=>`<button class="option-btn" id="opt${i}" onclick="selectAnswer(${i})"><span class="option-letter">${letters[i]}</span><span>${opt}</span></button>`).join('')}
+      </div>
+      <div class="feedback-box" id="feedbackBox"></div>
+      <div class="btn-row"><button class="next-btn" id="nextBtn" onclick="nextQuestion()">${currentQuestion<total-1?'السؤال التالي ←':'🏆 عرض النتيجة'}</button></div>
+    </div>`;
+  answered=false;
+}
+
+function selectAnswer(idx){
+  if(answered)return;
+  answered=true;
+  const q=quizData[currentLevel].questions[currentQuestion];
+  const isCorrect=idx===q.answer;
+  if(isCorrect)score++;
+  userAnswers.push({question:q.question,chosen:idx,correct:q.answer,options:q.options,isCorrect});
+  document.querySelectorAll('.option-btn').forEach((btn,i)=>{
+    btn.disabled=true;
+    if(i===q.answer)btn.classList.add('correct');
+    else if(i===idx)btn.classList.add('wrong');
+  });
+  const fb=document.getElementById('feedbackBox');
+  if(isCorrect){
+    fb.innerHTML='<span>✅</span><div>إجابةٌ صحيحة! أحسنتَ!</div>';
+    fb.className='feedback-box correct-fb show';
+  }else{
+    fb.innerHTML=`<span>❌</span><div>إجابةٌ خاطئة.<div class="correct-answer-text">✓ الإجابةُ الصحيحة: <b>${q.options[q.answer]}</b></div></div>`;
+    fb.className='feedback-box wrong-fb show';
+  }
+  document.getElementById('nextBtn').classList.add('show');
+}
+
+function nextQuestion(){
+  currentQuestion++;
+  if(currentQuestion<quizData[currentLevel].questions.length)renderQuestion();
+  else showResults();
+}
+
+function showResults(){
+  const total=quizData[currentLevel].questions.length;
+  const pct=Math.round((score/total)*100);
+  let circleClass,msg,emoji;
+  if(pct>=90){circleClass='score-excellent';msg='ممتاز! أنتَ قارئٌ متميِّز!';emoji='🏆';}
+  else if(pct>=70){circleClass='score-good';msg='جيِّدٌ جداً! استمِرَّ في التطوُّر!';emoji='🌟';}
+  else if(pct>=50){circleClass='score-average';msg='جيِّد! تحتاجُ مزيداً من التدريب';emoji='💪';}
+  else{circleClass='score-low';msg='لا بأس! حاوِل مرَّةً أخرى!';emoji='📚';}
+  const wrongCount=total-score;
+  const reviewHTML=userAnswers.map((a,i)=>`
+    <div class="review-item ${a.isCorrect?'correct-r':'wrong-r'}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem">
+        <div style="flex:1">
+          <div class="review-q"><span class="review-q-num">س${i+1}:</span> ${a.question}</div>
+          <div class="review-your-answer">إجابَتُك: ${a.options[a.chosen]}</div>
+          ${!a.isCorrect?`<div class="review-correct-answer">✓ الإجابةُ الصحيحة: ${a.options[a.correct]}</div>`:''}
+        </div>
+        <div style="font-size:1.3rem">${a.isCorrect?'✅':'❌'}</div>
+      </div>
+    </div>`).join('');
+  document.getElementById('quizContainer').innerHTML=`
+    <div class="results-card">
+      <div class="score-circle ${circleClass}"><div class="score-num">${score}/${total}</div><div class="score-label">${pct}%</div></div>
+      <div class="results-title">${emoji} ${msg}</div>
+      <div class="results-subtitle">لقد أنهَيتَ ${quizData[currentLevel].title}</div>
+      <div class="score-breakdown">
+        <div class="score-stat c"><div class="n">${score}</div><div class="l">✅ إجاباتٌ صحيحة</div></div>
+        <div class="score-stat w"><div class="n">${wrongCount}</div><div class="l">❌ إجاباتٌ خاطئة</div></div>
+        <div class="score-stat"><div class="n">${pct}%</div><div class="l">📊 النسبةُ المئوية</div></div>
+      </div>
+      <div class="results-btns">
+        <button class="restart-btn" onclick="startQuiz('${currentLevel}')">🔄 إعادةُ الاختبار</button>
+        <button class="other-level-btn" onclick="showSection('home')">📊 تغييرُ المستوى</button>
+        <button class="home-btn" onclick="showSection('home')">🏠 الرئيسية</button>
+      </div>
+      <div class="answers-review">
+        <h3>📋 مراجعةُ جميعِ إجاباتِك</h3>
+        ${reviewHTML}
+      </div>
+    </div>`;
+}
+</script>
+</body>
+</html>
